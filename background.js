@@ -45,6 +45,9 @@ chrome.action.onClicked.addListener((tab) => {
 
             if (!video) return;
 
+            video.disablePictureInPicture = false;
+            video.removeAttribute("disablePictureInPicture");
+
             video.requestPictureInPicture()
                 .then(() => console.log("[PiP] OK"))
                 .catch(err => console.log("[PiP] denied:", err));
